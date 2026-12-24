@@ -1,0 +1,44 @@
+diff --git a/src/IconicPlugin.ts b/src/IconicPlugin.ts
+index 1b39ad0..5f72e36 100644
+--- a/src/IconicPlugin.ts
++++ b/src/IconicPlugin.ts
+@@ -8,6 +8,7 @@ import IconManager from 'src/managers/IconManager.js';
+ import AppIconManager from 'src/managers/AppIconManager.js';
+ import TabIconManager from 'src/managers/TabIconManager.js';
+ import FileIconManager from 'src/managers/FileIconManager.js';
++import RecentFilesIconManager from 'src/managers/RecentFilesIconManager.js';
+ import BookmarkIconManager from 'src/managers/BookmarkIconManager.js';
+ import TagIconManager from 'src/managers/TagIconManager.js';
+ import PropertyIconManager from 'src/managers/PropertyIconManager.js';
+@@ -193,6 +194,7 @@ export default class IconicPlugin extends Plugin {
+ 	appIconManager?: AppIconManager;
+ 	tabIconManager?: TabIconManager;
+ 	fileIconManager?: FileIconManager;
++	recentFilesIconManager?: RecentFilesIconManager;
+ 	bookmarkIconManager?: BookmarkIconManager;
+ 	tagIconManager?: TagIconManager;
+ 	propertyIconManager?: PropertyIconManager;
+@@ -482,6 +484,7 @@ export default class IconicPlugin extends Plugin {
+ 		try { this.appIconManager = new AppIconManager(this) } catch (e) { console.error(e) }
+ 		try { this.tabIconManager = new TabIconManager(this) } catch (e) { console.error(e) }
+ 		try { this.fileIconManager = new FileIconManager(this) } catch (e) { console.error(e) }
++		try { this.recentFilesIconManager = new RecentFilesIconManager(this) } catch (e) { console.error(e) }
+ 		try { this.tagIconManager = new TagIconManager(this) } catch (e) { console.error(e) }
+ 		try { this.bookmarkIconManager = new BookmarkIconManager(this) } catch (e) { console.error(e) }
+ 		try { this.propertyIconManager = new PropertyIconManager(this) } catch (e) { console.error(e) }
+@@ -509,6 +512,7 @@ export default class IconicPlugin extends Plugin {
+ 		if (categories.includes('file')) {
+ 			managers.add(this.tabIconManager);
+ 			managers.add(this.fileIconManager);
++			managers.add(this.recentFilesIconManager);
+ 			managers.add(this.bookmarkIconManager);
+ 			managers.add(this.editorIconManager);
+ 		}
+@@ -1324,6 +1328,7 @@ export default class IconicPlugin extends Plugin {
+ 		this.appIconManager?.unload();
+ 		this.tabIconManager?.unload();
+ 		this.fileIconManager?.unload();
++		this.recentFilesIconManager?.unload();
+ 		this.bookmarkIconManager?.unload();
+ 		this.tagIconManager?.unload();
+ 		this.propertyIconManager?.unload();
